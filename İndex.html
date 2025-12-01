@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>İyi ki Varsın Koyuncuğun Civcivii</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Özel fontlar -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: radial-gradient(circle at top,
+        #ffe9f3 0%,
+        #ffd1e3 35%,
+        #f8b9d4 60%,
+        #f58bb5 100%);
+      overflow:hidden;
+      font-family:'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color:#4a1035;
+    }
+
+    /* 🌼 papatya yağmuru */
+    .flower{
+      position:fixed;
+      top:-10vh;
+      font-size:1.6rem;
+      pointer-events:none;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,.15));
+      z-index:0;
+    }
+    @keyframes fall{
+      0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0;}
+      10%{opacity:1;}
+      100%{transform:translate3d(0,115vh,0) rotate(360deg);opacity:0;}
+    }
+
+    /* 📦 kart */
+    .card{
+      position:relative;
+      width:min(420px, 92vw);
+      padding:24px 20px 30px;
+      border-radius:32px;
+      background:rgba(255,255,255,0.9);
+      box-shadow:0 18px 45px rgba(0,0,0,0.18);
+      text-align:center;
+      backdrop-filter: blur(10px);
+      z-index:1;
+    }
+
+    /* üst yazı */
+    .card h2{
+      font-family:'Pacifico', cursive;
+      font-size:1.4rem;
+      margin-bottom:18px;
+      color:#b0175a;
+      text-shadow:0 2px 8px rgba(0,0,0,0.18);
+    }
+
+    /* kalp alanı */
+    .heart-wrapper{
+      display:flex;
+      justify-content:center;
+      margin:8px 0 20px;
+    }
+
+    .heart{
+      width:170px;
+      height:150px;
+      cursor:pointer;
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      animation: heartbeat 1.4s infinite ease-in-out;
+    }
+    @keyframes heartbeat{
+      0%, 20%, 60%, 100%{transform:scale(1);}
+      30%{transform:scale(1.12);}
+      40%{transform:scale(0.98);}
+      50%{transform:scale(1.06);}
+    }
+
+    /* PÜRÜZSÜZ SVG KALP */
+    .heart svg{
+      width:100%;
+      height:100%;
+      filter:drop-shadow(0 10px 18px rgba(0,0,0,.25));
+    }
+    .heart-gradient{
+      stop-color:#ff5c8a;
+    }
+    .heart-gradient2{
+      stop-color:#ff235d;
+    }
+
+    /* kalp üzerindeki minik yazı */
+    .tap-text{
+      position:absolute;
+      bottom:10px;
+      width:100%;
+      text-align:center;
+      font-size:0.65rem;
+      letter-spacing:0.06em;
+      color:#ffeef6;
+      text-shadow:0 1px 5px rgba(0,0,0,0.45);
+      font-weight:500;
+      text-transform:uppercase;
+    }
+
+    /* ana büyük yazı */
+    .main-text{
+      margin-top:4px;
+      font-weight:700;
+      font-size:1rem;
+      letter-spacing:0.08em;
+      color:#7b0037;
+    }
+    .main-text span{
+      display:block;
+    }
+
+    /* kalple yazılar arasına boşluk */
+    .main-text{
+      margin-bottom:6px;
+    }
+
+    /* alt rehber yazı */
+    .sub-text{
+      margin-top:10px;
+      font-size:0.8rem;
+      color:#7f2254;
+    }
+
+    /* gizli mesaj kutusu */
+    .secret-message{
+      margin-top:18px;
+      font-size:0.9rem;
+      line-height:1.5;
+      color:#4a1035;
+      background:linear-gradient(135deg,#ffe6f2,#ffeef8);
+      border-radius:20px;
+      padding:14px 16px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+      opacity:0;
+      transform:translateY(8px);
+      pointer-events:none;
+      transition:opacity .45s ease, transform .45s ease;
+    }
+    .secret-message.show{
+      opacity:1;
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+
+    .footer-note{
+      margin-top:10px;
+      font-size:0.65rem;
+      opacity:0.7;
+    }
+
+    @media (max-width:360px){
+      .card{
+        padding:20px 16px 24px;
+        border-radius:26px;
+      }
+      .heart{
+        width:150px;
+        height:132px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Seni çok seven biri gülümse diye bunu yaptı 💫</h2>
+
+    <div class="heart-wrapper">
+      <div class="heart" id="heart">
+        <!-- Pürüzsüz SVG kalp -->
+        <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" class="heart-gradient"/>
+              <stop offset="100%" class="heart-gradient2"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#heartGrad)" d="
+            M60 102
+            C 10 65 5 40 15 25
+            C 25 10 45 12 60 28
+            C 75 12 95 10 105 25
+            C 115 40 110 65 60 102
+            Z
+          "/>
+        </svg>
+        <div class="tap-text">kalbe dokun bakalım ✨</div>
+      </div>
+    </div>
+
+    <div class="main-text">
+      <span>İYİ Kİ VARSIN</span>
+      <span>KOYUNCUĞUN CİVCİVİİ 💛</span>
+    </div>
+
+    <div class="sub-text">
+      daha fazlası için kalbe dokun...
+    </div>
+
+    <div class="secret-message" id="secret">
+      Seni belki çok sinir ettim, çok da kırdım...
+      Ama hep alttan aldığın, bizi düşündüğün, kalbini benden hiç
+      esirgemediğin için gerçekten çok teşekkür ederim.
+      İyi ki varsın, iyi ki benim civcivimsin. 💛
+    </div>
+
+    <div class="footer-note">
+      (Kalbe sadece bir kere dokunman yeter, gerisini o halleder.)
+    </div>
+  </div>
+
+  <script>
+    // 🌼 papatya yağmuru
+    function createFlower(){
+      const flower = document.createElement('span');
+      flower.className = 'flower';
+      flower.textContent = '🌼';
+      const startLeft = Math.random()*100;
+      const duration = 8000 + Math.random()*5000;
+      const delay = Math.random()*-5000;
+
+      flower.style.left = startLeft + 'vw';
+      flower.style.animationDuration = duration + 'ms';
+      flower.style.animationDelay = delay + 'ms';
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, duration + 6000);
+    }
+
+    // sürekli papatya yağsın
+    setInterval(createFlower, 450);
+
+    // ❤️ kalbe tıklayınca mesajı BİR KERE göster
+    const heart = document.getElementById('heart');
+    const secret = document.getElementById('secret');
+    let alreadyShown = false;
+
+    heart.addEventListener('click', () => {
+      if (alreadyShown) return;
+      secret.classList.add('show');
+      alreadyShown = true;
+    });
+  </script>
+
+</body>
+</html>
